@@ -1,0 +1,27 @@
+# Core deep-learning stack
+torch==2.3.1
+torchvision==0.18.1
+
+# Arrays, images, classic CV
+numpy==1.26.4
+pillow==10.4.0
+opencv-python-headless==4.10.0.84
+
+# Splits and metrics helpers
+scikit-learn==1.5.1
+
+# Plots for the eval figures
+matplotlib==3.9.2
+
+# Demo UI
+gradio==4.44.0
+
+# Tests
+pytest==8.3.2
+
+# Reading CAMUS MetaImage/NIfTI volumes. Imported lazily in src/dataset.py, so
+# the tests and the light image path work without it.
+# SimpleITK==2.3.1
+
+# Config parsing for train/eval/demo.
+PyYAML==6.0.2

@@ -1,0 +1,10 @@
+# Config for src/train.py.
+seed: 42
+data: data
+out: out
+mode: lora          # linear_probe | lora | full
+lora_r: 16
+bs: 32
+lr: 0.001
+epochs: 10
+aux_w: 0.3          # weight on the 7-way class loss vs the malignant-triage loss

@@ -1,0 +1,21 @@
+# Core deep-learning stack
+torch==2.3.1
+torchvision==0.18.1
+
+# Arrays and metrics helpers
+numpy==1.26.4
+scikit-learn==1.5.1
+
+# Plots for the eval figures
+matplotlib==3.9.2
+
+# Demo UI
+gradio==4.44.0
+
+# Tests
+pytest==8.3.2
+
+# Medical image IO. Imported lazily by the dataset and demo code, so the model,
+# the Agatston scorer, and the tests all run without these installed.
+nibabel==5.2.1
+pydicom==2.4.4

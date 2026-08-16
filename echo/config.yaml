@@ -1,0 +1,32 @@
+# Configuration for training and evaluation.
+# Paths are relative to the repo root; adjust if you keep data elsewhere.
+
+image_size: 256            # square side frames and masks are resized to
+
+model:
+  base_channels: 32        # width of the first encoder stage
+  depth: 4                 # number of down/up sampling stages
+  ef_hidden: 128           # hidden width of the EF regression head
+
+train:
+  epochs: 80
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 2
+  augment: true            # light flip + noise augmentation (no extra dependency)
+  ef_weight: 1.0           # weight on the EF MSE term relative to the mask loss
+  checkpoint: echonet_best.pt
+
+eval:
+  batch_size: 16
+  threshold: 0.5
+
+wandb:
+  enabled: false           # set true to log to Weights & Biases
+  project: echo-ef
+
+data:
+  # Built by data/prepare.py from a downloaded CAMUS folder. EchoNet-Dynamic rows
+  # (source='echonet') can be appended as an external test set.
+  manifest: data/manifest.csv

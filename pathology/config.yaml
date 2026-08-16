@@ -1,0 +1,36 @@
+# Configuration for feature caching, aggregator training, and evaluation.
+# Paths are relative to the repo root; adjust if you keep data elsewhere.
+
+encoder:
+  backbone_name: hf-hub:bioptimus/H-optimus-0   # Apache-2.0, commercial-clean
+  pretrained: true          # set false for a random-init encoder (no download)
+  feature_dim: 1536         # output width of the frozen encoder
+  tile_size: 224            # side the tiles are resized to before encoding
+
+mil:
+  hidden_dim: 256           # width of the aggregator's tile projection
+  attention_dim: 128        # width of the gated-attention branches
+  dropout: 0.25
+
+train:
+  epochs: 40
+  lr: 0.0001
+  weight_decay: 0.00001
+  amp: true                 # automatic mixed precision on GPU
+  val_fraction: 0.2         # slide-level validation carved from the train split
+  seed: 42
+  checkpoint: mil_best.pt
+
+eval:
+  threshold: 0.5            # operating point for accuracy and the confusion matrix
+
+wandb:
+  enabled: false            # set true to log to Weights & Biases
+  project: pathology-mil
+
+data:
+  # Cached tile features, one .pt file per slide (built by data/prepare.py).
+  # Each file holds {"features": [n_tiles, dim], "coords": [n_tiles, 2]}.
+  features_dir: data/features
+  # Slide -> label and slide -> split, as produced by the CAMELYON16 reference.
+  labels_csv: data/reference.csv

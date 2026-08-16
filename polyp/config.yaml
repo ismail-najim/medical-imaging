@@ -1,0 +1,37 @@
+# Configuration for training and evaluation.
+# Paths are relative to the repo root; adjust if you keep data elsewhere.
+
+image_size: 352            # square side images and masks are resized to
+
+model:
+  base_channels: 32        # width of the first encoder stage
+  depth: 4                 # number of down/up sampling stages
+
+train:
+  epochs: 60
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 2
+  augment: true            # strong albumentations pipeline (needs albumentations)
+  checkpoint: unet_best.pt
+
+eval:
+  batch_size: 8
+  threshold: 0.5
+
+wandb:
+  enabled: false           # set true to log to Weights & Biases
+  project: polyp-seg
+
+data:
+  # Kvasir-SEG: training + in-domain test (built by data/prepare.py)
+  kvasir_train_images: data/kvasir-seg/train/images
+  kvasir_train_masks:  data/kvasir-seg/train/masks
+  kvasir_val_images:   data/kvasir-seg/val/images
+  kvasir_val_masks:    data/kvasir-seg/val/masks
+  kvasir_test_images:  data/kvasir-seg/test/images
+  kvasir_test_masks:   data/kvasir-seg/test/masks
+  # CVC-ClinicDB: external test only, never seen in training
+  clinicdb_images:     data/cvc-clinicdb/images
+  clinicdb_masks:      data/cvc-clinicdb/masks

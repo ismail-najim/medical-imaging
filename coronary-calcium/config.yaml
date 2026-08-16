@@ -1,0 +1,39 @@
+# Configuration for training and evaluation.
+# Paths are relative to the repo root; adjust if you keep data elsewhere.
+
+image_size: 256            # square side each CT slice is resized to
+
+# CT windowing for the network input only. The Agatston score is always computed
+# on the raw Hounsfield units, never on the windowed array.
+window:
+  center: 400
+  width: 1200
+
+model:
+  base_channels: 32        # width of the first encoder stage
+  depth: 4                 # number of down/up sampling stages
+
+train:
+  epochs: 80
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 2
+  checkpoint: unet_best.pt
+
+eval:
+  batch_size: 16
+  threshold: 0.5
+
+wandb:
+  enabled: false           # set true to log to Weights & Biases
+  project: coronary-calcium
+
+data:
+  # Built by data/prepare.py from the open Zenodo coronary-calcium set.
+  train_ct:    data/train/ct
+  train_masks: data/train/masks
+  val_ct:      data/val/ct
+  val_masks:   data/val/masks
+  test_ct:     data/test/ct
+  test_masks:  data/test/masks

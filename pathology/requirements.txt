@@ -1,0 +1,22 @@
+# Core deep-learning stack
+torch==2.3.1
+
+# Arrays and metrics
+numpy==1.26.4
+scikit-learn==1.5.1
+
+# Plots for the eval figures and the heatmap
+matplotlib==3.9.2
+
+# Demo UI
+gradio==4.44.0
+
+# Tests
+pytest==8.3.2
+
+# Optional, heavier libraries. They are imported lazily, so the tests, the
+# aggregator training on cached features, and the demo all run without them.
+# timm loads the frozen tile encoder; openslide reads whole-slide images.
+# timm==1.0.9
+# openslide-python==1.3.1
+# pillow==10.4.0
